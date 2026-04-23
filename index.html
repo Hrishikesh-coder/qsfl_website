@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QSFL: Quasi-Sequential Federated Learning</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav class="topnav">
+  <span class="nav-logo">QSFL</span>
+  <ul>
+    <li><a href="#abstract">Abstract</a></li>
+    <li><a href="#method">Method</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#ablation">Ablation</a></li>
+    <li><a href="#bibtex">BibTeX</a></li>
+    <li><a href="https://arxiv.org" class="btn-paper" target="_blank">Paper ↗</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<header class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-inner">
+    <div class="venue-tag">ICPR 2025</div>
+    <h1 class="hero-title">
+      QSFL: A Quasi-Sequential<br/>
+      <em>Federated Learning</em> Framework<br/>
+      with Performance-aware Aggregation
+    </h1>
+
+    <!-- AUTHORS -->
+    <div class="authors">
+      <div class="author-row">
+        <span class="author">Utathya Aich<sup>1,2*</sup></span>
+        <span class="author">Soham Neogi<sup>2*</sup></span>
+        <span class="author">Antariksh Sengupta<sup>2*</sup></span>
+        <span class="author">Hrishikesh Bhanja<sup>2*</sup></span>
+        <span class="author">Vyacheslav Gulvanskii<sup>3</sup></span>
+        <span class="author">Dmitrii Kaplun<sup>4,5†</sup></span>
+        <span class="author">Ram Sarkar<sup>2</sup></span>
+      </div>
+      <div class="affil-row">
+        <span><sup>1</sup>CNH Industrial, India</span>
+        <span><sup>2</sup>Jadavpur University, India</span>
+        <span><sup>3</sup>LETI, St. Petersburg</span>
+        <span><sup>4,5</sup>CUMT / LETI</span>
+      </div>
+      <div class="affil-note">
+        <sup>*</sup> Equal contribution &nbsp;·&nbsp; <sup>†</sup> Corresponding author
+      </div>
+    </div>
+
+    <!-- LINKS -->
+    <div class="hero-links">
+      <a class="hero-btn" href="https://arxiv.org" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        arXiv Paper
+      </a>
+      <a class="hero-btn" href="https://github.com" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        Code (GitHub)
+      </a>
+      <a class="hero-btn secondary" href="#bibtex">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        BibTeX
+      </a>
+    </div>
+
+    <!-- TEASER -->
+    <div class="teaser-fig">
+      <img src="images/figures/fig1_framework.png" alt="QSFL Framework Overview" onerror="this.parentElement.classList.add('img-placeholder')" />
+      <div class="placeholder-label">
+        📌 Place <code>images/figures/fig1_framework.png</code> here<br/>
+        <small>(Figure 1 from the paper — QSFL Framework illustration)</small>
+      </div>
+      <p class="fig-caption">
+        <strong>Figure 1:</strong> An illustration of the QSFL framework. The server maintains a class-balanced proxy dataset for unbiased client evaluation. Clients are ranked by their F1 score on the proxy and trained sequentially. Each client initialises from a weighted blend of the global model, current-round peer updates, and historical models — following a Gauss–Seidel-inspired strategy.
+      </p>
+    </div>
+  </div>
+</header>
+
+<!-- ── ABSTRACT ── -->
+<section id="abstract" class="section section-light">
+  <div class="container narrow">
+    <h2 class="section-label">Abstract</h2>
+    <p class="abstract-text">
+      Federated learning enables collaborative model training without centralizing data, but its performance remains fragile when client data distributions are highly heterogeneous. Parallel training schemes often suffer from unstable optimization and client drift in non-IID settings, while purely sequential methods, although more communication-efficient, tend to overwrite previously learned representations and are sensitive to the ordering of clients.
+    </p>
+    <p class="abstract-text">
+      We present <strong>QSFL</strong>, a Quasi-Sequential Federated Learning framework that combines sequential training with performance-aware aggregation. The method uses a small, class-balanced <em>proxy dataset</em> on the server to obtain globally comparable performance estimates of client models under heterogeneous data. These estimates are used to dynamically rank clients and guide the training sequence. During each round, clients initialize from a weighted combination of the previous global model, newly updated peer models, and knowledge models from earlier rounds, following a <strong>Gauss–Seidel-inspired</strong> update strategy that mitigates order-induced forgetting while preserving global consistency.
+    </p>
+    <p class="abstract-text">
+      We evaluated QSFL on the <strong>CIFAR-10</strong> and <strong>CIFAR-100</strong> datasets under varying degrees of non-IID data. Across strong and moderate heterogeneity settings, the proposed framework consistently improves accuracy and stability over representative parallel and sequential baselines.
+    </p>
+
+    <div class="highlight-pills">
+      <span class="pill">CIFAR-10: <strong>77.46%</strong> @ α=0.1</span>
+      <span class="pill">CIFAR-100: <strong>55.12%</strong> @ α=0.1</span>
+      <span class="pill">+18% over FedAvg (strongly non-IID)</span>
+      <span class="pill">Gauss–Seidel Initialization</span>
+      <span class="pill">Proxy-based Client Ranking</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── METHOD ── -->
+<section id="method" class="section section-dark">
+  <div class="container">
+    <h2 class="section-title">Methodology</h2>
+    <p class="section-sub">Three tightly coupled phases constitute a single QSFL round.</p>
+
+    <div class="method-grid">
+
+      <div class="method-card">
+        <div class="method-num">01</div>
+        <h3>Proxy-based Evaluation &amp; Dynamic Ranking</h3>
+        <p>
+          A small, class-balanced <em>proxy dataset</em> D<sub>proxy</sub> resides on the server and is used exclusively for evaluation — never for training. At the start of each round, the server scores every client model on D<sub>proxy</sub> using the macro F1 score:
+        </p>
+        <div class="formula">u<sub>k</sub><sup>(t)</sup> = F1Score( C[k], D<sub>proxy</sub> )</div>
+        <p>
+          Clients are ordered <em>descending</em> by utility, giving better-generalising models priority earlier in the sequence. Rankings are recomputed every round, so no client permanently dominates.
+        </p>
+      </div>
+
+      <div class="method-card">
+        <div class="method-num">02</div>
+        <h3>Quasi-Sequential Training with Conservative Initialization</h3>
+        <p>
+          When client <em>k</em> is scheduled at position <em>i</em>, its initialization model is a weighted blend of <strong>three</strong> sources:
+        </p>
+        <ul class="method-list">
+          <li>🌐 The global model from the previous round</li>
+          <li>🔼 Updated models from higher-ranked peers in the <em>current</em> round</li>
+          <li>🕓 Historical models from lower-ranked peers (previous round)</li>
+        </ul>
+        <div class="formula small">
+          W<sub>init</sub> = (1/Z) [ Σ<sub>j&lt;i</sub> S[R[j]]·C[R[j]] + Σ<sub>j≥i</sub> S'[R[j]]·C'[R[j]] + s<sub>g</sub>·W<sub>global</sub> ]
+        </div>
+        <p>This Gauss–Seidel-inspired scheme bounds the influence of any single update while propagating fresh knowledge forward.</p>
+      </div>
+
+      <div class="method-card">
+        <div class="method-num">03</div>
+        <h3>Performance-aware Global Aggregation</h3>
+        <p>After all clients finish local training, the server aggregates using proxy F1 scores as weights:</p>
+        <div class="formula">W<sub>global</sub> = Σ<sub>c</sub> [ S[c] / Σ<sub>x</sub> S[x] ] · C[c]</div>
+        <p>
+          This suppresses contributions that are locally optimal but globally misaligned — unlike FedAvg's dataset-size weighting, this adapts naturally to heterogeneous data quality.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Algorithm Box -->
+    <div class="algo-box">
+      <div class="algo-title">Algorithm 1 &nbsp;·&nbsp; QSFL Training Procedure</div>
+      <pre class="algo-code">
+<span class="kw">Require:</span> T, E, K, α, η; datasets D_train, D_val; initial weights W0
+<span class="kw">Ensure:</span>  Best W_global
+
+  D_proxy ← BalancedProxyDataset(D_val)
+  {D_c} ← SplitNonIID(D_train, K, α)
+  W_global ← W0 ; C[c] ← W0  ∀c
+
+  <span class="kw">for</span> t = 1 … T <span class="kw">do</span>
+    <span class="cm">▷ Phase I: Dynamic Ranking</span>
+    S[c] ← F1Score(C[c], D_proxy)   ∀c
+    R    ← SortDescending(S)
+
+    <span class="cm">▷ Phase II: Quasi-Sequential Training</span>
+    C' ← C ; S' ← S
+    s_g ← F1Score(W_global, D_proxy)
+    <span class="kw">for</span> i = 1 … K <span class="kw">do</span>
+      c      ← R[i]
+      Z      ← s_g + Σ_{j&lt;i} S[R[j]] + Σ_{j≥i} S'[R[j]]
+      W_init ← (1/Z)·[ Σ_{j&lt;i} S[R[j]]·C[R[j]] + Σ_{j≥i} S'[R[j]]·C'[R[j]] + s_g·W_global ]
+      W_c    ← SGD(W_init, D_c, E, η)
+      C[c]   ← W_c ; S[c] ← F1Score(W_c, D_proxy)
+    <span class="kw">end for</span>
+
+    <span class="cm">▷ Phase III: Aggregation</span>
+    W_global ← Σ_c [S[c] / Σ_x S[x]] · C[c]
+    Save best W_global ; check early stopping
+  <span class="kw">end for</span>
+  <span class="kw">return</span> Best W_global</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ── RESULTS ── -->
+<section id="results" class="section section-light">
+  <div class="container">
+    <h2 class="section-title">Experimental Results</h2>
+    <p class="section-sub">Evaluated on CIFAR-10 &amp; CIFAR-100 · ResNet-18 backbone · Dirichlet partitioning</p>
+
+    <!-- Setup chips -->
+    <div class="setup-chips">
+      <span>GPU: Tesla P100 (16 GB)</span>
+      <span>Backbone: ResNet-18 (ImageNet init.)</span>
+      <span>Rounds: 50 global, 5 local epochs</span>
+      <span>Batch: 32 · SGD · Cross-Entropy</span>
+      <span>Heterogeneity: α ∈ {0.1, 0.5, 100}</span>
+    </div>
+
+    <!-- Results Table -->
+    <div class="table-wrap">
+      <div class="table-title">Table 1 · Accuracy (%) comparison on CIFAR-10 and CIFAR-100</div>
+      <div class="table-scroll">
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th rowspan="2">Type</th>
+              <th rowspan="2">Method</th>
+              <th colspan="3">CIFAR-10</th>
+              <th colspan="3">CIFAR-100</th>
+            </tr>
+            <tr>
+              <th>α=0.1<br/><small>Strong NIID</small></th>
+              <th>α=0.5<br/><small>Moderate</small></th>
+              <th>α=100<br/><small>Near IID</small></th>
+              <th>α=0.1<br/><small>Strong NIID</small></th>
+              <th>α=0.5<br/><small>Moderate</small></th>
+              <th>α=100<br/><small>Near IID</small></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="group-header"><td colspan="8">Parallel FL</td></tr>
+            <tr><td></td><td>FedAvg (2017)</td><td>61.04</td><td>74.47</td><td>76.01</td><td>36.71</td><td>41.08</td><td>41.46</td></tr>
+            <tr><td></td><td>FedProx (2018)</td><td>60.62</td><td>73.27</td><td>73.96</td><td>34.60</td><td>39.35</td><td>38.15</td></tr>
+            <tr><td></td><td>FedAdam (2021)</td><td>61.76</td><td>73.04</td><td>70.40</td><td>32.12</td><td>34.92</td><td>30.37</td></tr>
+            <tr><td></td><td>FedDyn (2021)</td><td>56.37</td><td>74.61</td><td>77.92</td><td>36.92</td><td>44.80</td><td>41.04</td></tr>
+            <tr><td></td><td>FedDisco (2023)</td><td>62.86</td><td>74.72</td><td>75.40</td><td>36.46</td><td>41.02</td><td>41.46</td></tr>
+            <tr><td></td><td>L-DAWA (2023)</td><td>62.87</td><td>75.61</td><td>76.10</td><td>36.31</td><td>39.81</td><td>42.39</td></tr>
+            <tr><td></td><td>FedLAW (2025)</td><td>64.76</td><td>75.27</td><td>81.30</td><td>34.59</td><td>37.56</td><td>41.05</td></tr>
+            <tr><td></td><td>FedAWA (2025)</td><td>63.55</td><td>75.65</td><td>80.10</td><td>37.04</td><td>41.89</td><td>42.84</td></tr>
+            <tr><td></td><td>FedAWA-L (2025)</td><td>65.13</td><td>75.99</td><td>80.10</td><td>37.04</td><td>42.52</td><td>45.27</td></tr>
+            <tr class="group-header"><td colspan="8">Sequential FL</td></tr>
+            <tr><td></td><td>CWT (2018)</td><td>34.70</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td></td><td>CWC (2024)</td><td>45.67</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr class="group-header"><td colspan="8">Ours — Quasi-Sequential</td></tr>
+            <tr class="ours"><td></td><td><strong>QSFL + ResNet</strong></td><td class="best">77.46</td><td class="best">79.54</td><td>81.04</td><td class="best">55.12</td><td class="best">57.94</td><td>57.76</td></tr>
+            <tr class="ours"><td></td><td>QSFL + VGGNet</td><td>74.58</td><td>77.36</td><td>83.27</td><td>58.49</td><td>60.27</td><td>59.40</td></tr>
+            <tr class="ours"><td></td><td>QSFL + DenseNet</td><td>79.01</td><td>81.86</td><td>79.34</td><td>58.83</td><td>60.29</td><td>61.01</td></tr>
+            <tr class="ours"><td></td><td>QSFL + MobileNet</td><td>74.58</td><td>76.58</td><td>77.73</td><td>51.13</td><td>54.87</td><td>55.66</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Chart Figure -->
+    <div class="fig-row">
+      <div class="fig-block">
+        <div class="fig-img-wrap img-placeholder" id="fig3-wrap">
+          <img src="images/figures/fig3_accuracy_curves.png" alt="Accuracy curves across rounds" onerror="this.parentElement.classList.add('img-placeholder-active')" />
+          <div class="placeholder-label">
+            📌 <code>images/figures/fig3_accuracy_curves.png</code><br/>
+            <small>Figure 3 — Client accuracy trends &amp; Global model performance across QSFL training rounds</small>
+          </div>
+        </div>
+        <p class="fig-caption">
+          <strong>Figure 3:</strong> Client accuracy trends and global model performance across 50 QSFL training rounds on CIFAR-10. Client 2 achieves comparatively strong performance (83.94%) while Client 3 exhibits the largest relative gain (+10.78 pp) by Round 50, demonstrating effective knowledge transfer.
+        </p>
+      </div>
+
+      <div class="fig-block">
+        <div class="fig-img-wrap" id="fig2-wrap">
+          <img src="images/figures/fig2_confusion_matrices.png" alt="Confusion matrices" onerror="this.parentElement.classList.add('img-placeholder-active')" />
+          <div class="placeholder-label">
+            📌 <code>images/figures/fig2_confusion_matrices.png</code><br/>
+            <small>Figure 2 — Confusion matrices for Global and Client models at Rounds 1, 25, 50</small>
+          </div>
+        </div>
+        <p class="fig-caption">
+          <strong>Figure 2:</strong> Confusion matrices across training rounds. At Round 1 matrices are highly asymmetric; by Round 50 the global model shows balanced error distributions, confirming progressive stabilization through dynamic ranking and conservative initialization.
+        </p>
+      </div>
+    </div>
+
+    <!-- Round progression table -->
+    <div class="table-wrap narrow-table">
+      <div class="table-title">Table 2 · Accuracy &amp; F1-Score (%) progression across rounds</div>
+      <table class="results-table compact">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th colspan="2">Round 1</th>
+            <th colspan="2">Round 25</th>
+            <th colspan="2">Round 50</th>
+          </tr>
+          <tr>
+            <th></th>
+            <th>Acc</th><th>F1</th>
+            <th>Acc</th><th>F1</th>
+            <th>Acc</th><th>F1</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Global Model</td><td>67.57</td><td>65.22</td><td>74.04</td><td>73.18</td><td class="best">75.36</td><td class="best">75.02</td></tr>
+          <tr><td>Client 1</td><td>65.22</td><td>67.75</td><td>73.95</td><td>77.10</td><td>74.80</td><td>77.51</td></tr>
+          <tr><td>Client 2</td><td>83.94</td><td>84.35</td><td>79.16</td><td>80.66</td><td class="best">85.06</td><td class="best">85.43</td></tr>
+          <tr><td>Client 3</td><td>61.94</td><td>59.82</td><td>73.10</td><td>72.88</td><td>72.72</td><td>75.12</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Inline bar chart (JS) -->
+
+  </div>
+</section>
+
+<!-- ── ABLATION ── -->
+<section id="ablation" class="section section-dark">
+  <div class="container narrow">
+    <h2 class="section-title">Ablation Study</h2>
+    <p class="section-sub">CIFAR-10 · strongly non-IID (α = 0.1) · each component removed in isolation</p>
+
+    <div class="ablation-bars" id="ablation-bars">
+      <!-- populated by JS -->
+    </div>
+
+    <div class="table-wrap" style="margin-top:2rem;">
+      <div class="table-title">Table 3 · Ablation results</div>
+      <table class="results-table compact">
+        <thead>
+          <tr><th>Configuration</th><th>Accuracy (%)</th><th>Δ vs Full</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>With Random Client Selection</td><td>73.15</td><td class="neg">-4.31</td></tr>
+          <tr><td>Without Proxy Dataset</td><td>76.67</td><td class="neg">-0.79</td></tr>
+          <tr><td>Without Initial Bootstrapping</td><td>76.60</td><td class="neg">-0.86</td></tr>
+          <tr><td>Ascending Client Ranking</td><td>76.36</td><td class="neg">-1.10</td></tr>
+          <tr class="ours"><td><strong>QSFL (Full)</strong></td><td class="best">77.46</td><td class="pos">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── BIBTEX ── -->
+<section id="bibtex" class="section section-light">
+  <div class="container narrow">
+    <h2 class="section-title">BibTeX</h2>
+    <div class="bibtex-wrap">
+      <button class="copy-btn" onclick="copyBibtex()">Copy</button>
+      <pre id="bibtex-block">@inproceedings{aich2025qsfl,
+  title     = {{QSFL}: A Quasi-Sequential Federated Learning Framework
+               with Performance-aware Aggregation},
+  author    = {Aich, Utathya and Neogi, Soham and Sengupta, Antariksh
+               and Bhanja, Hrishikesh and Gulvanskii, Vyacheslav
+               and Kaplun, Dmitrii and Sarkar, Ram},
+  booktitle = {Proceedings of the International Conference on
+               Pattern Recognition (ICPR)},
+  year      = {2025}
+}</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="site-footer">
+  <div class="container">
+    <p>QSFL &nbsp;·&nbsp; Jadavpur University &amp; collaborators &nbsp;·&nbsp; ICPR 2025</p>
+    <p class="footer-small">Website template inspired by academic paper pages. Contact: <a href="mailto:dikaplun@etu.ru">dikaplun@etu.ru</a></p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
